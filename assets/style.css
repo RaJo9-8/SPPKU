@@ -81,8 +81,9 @@ h1 {
   padding-right: 1vw;
 }
 
-/* Dua aturan `form` di file B digabung jadi satu */
-form {
+
+/* Form login/OTP saja, supaya form lain tidak ikut setinggi layar */
+#container2 form {
   display: flex;
   flex-direction: column;
   justify-content: center;
