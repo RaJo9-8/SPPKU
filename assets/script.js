@@ -7,13 +7,11 @@ if (!(menuButton instanceof HTMLButtonElement) || !(sidebar instanceof HTMLEleme
 
 function setMenuOpen(isOpen) {
   sidebar.classList.toggle("is-open", isOpen);
-  menuButton.setAttribute("aria-expanded", String(isOpen));
-  menuButton.setAttribute("aria-label", isOpen ? "Tutup menu navigasi" : "Buka menu navigasi");
   menuButton.textContent = isOpen ? "×" : "≡";
 }
 
 menuButton.addEventListener("click", () => {
-  setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
+  setMenuOpen(!sidebar.classList.contains("is-open"));
 });
 
 document.addEventListener("click", (event) => {
