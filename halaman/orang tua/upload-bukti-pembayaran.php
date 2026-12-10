@@ -11,7 +11,7 @@
 <body>
   <div class="app-layout">
     <aside class="sidebar" id="sidebar-menu">
-      <a class="brand" href="dashboard-ortu.html">
+      <a class="brand" href="dashboard-ortu.php">
         <span class="brand-mark">S</span>
         <span class="brand-copy">
           <strong>SPPKU</strong>
@@ -30,7 +30,7 @@
         <button class="profile-name" id="hambtn" type="button">≡</button>
         <div class="profile-actions">
           <span class="profile-name"><span class="profile-dot"></span>Orang Tua</span>
-          <a class="logout-link" href="../menu-admin/login.php"><span>↪</span> Keluar</a>
+          <a class="logout-link" href="../login.php"><span>↪</span> Keluar</a>
         </div>
       </header>
       
