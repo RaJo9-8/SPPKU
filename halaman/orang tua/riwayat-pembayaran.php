@@ -36,7 +36,7 @@
             Orang Tua
           </span>
 
-          <a class="logout-link" href="../menu-admin/login.php">
+          <a class="logout-link" href="../login.php">
             <span>↪</span> Keluar
           </a>
         </div>
