@@ -19,18 +19,18 @@
 
         <div id="container2">
 
-        <form action="otp.php" method="POST">
+        <form action="../routes/index.php?proses=login" method="post">
+            <input type="hidden" name="aksi" value="login">
             <h1>Selamat Datang di Bayar SPPKU</h1>
             <fieldset class="border-0 p-0 w-50">
                 <legend>
                     <h3>Nomor Telepon:</h3>
                 </legend>
-                <input type="tel" id="notelp" name="notelp"
+                <input type="tel" id="no_telepon" name="no_telepon"
                     class="form-control form-control-lg" placeholder="0812345678" required>
             </fieldset>
             <button type="submit" id="lanjut">LANJUT</button>
-        </form>        </div>
-    </div>
+        </form>
     <script 
         src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">

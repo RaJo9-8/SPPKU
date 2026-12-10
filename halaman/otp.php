@@ -20,16 +20,18 @@
 
         <div id="container2">
 
-            <form action="GET">
+            <form action="../routes/index.php?proses=verifikasi" method="post">
+                <input type="hidden" name="aksi" value="verifikasi">
                 <h1>Selamat Datang di Bayar SPPKU</h1>
                 <fieldset class="border-0 p-0 w-50">
                     <legend>
                         <h3>OTP:</h3>
                     </legend>
-                    <input type="text" id="notelp" class="form-control form-control-lg" placeholder="0812345678" required>
+                    <input type="text" id="otp" name="otp" class="form-control form-control-lg"
+                        inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}"
+                        maxlength="6" placeholder="Masukkan 6 digit OTP" required>
                 </fieldset>
-               <!-- <button type="submit" id="lanjut" href='dashboard.php'>LANJUT</button> -->
-                <a href="dashboard.php" class="btn btn-primary btn-lg" id="lanjut">LANJUT</a>
+                <button type="submit" id="lanjut">VERIFIKASI</button>
             </form>
         </div>
     </div>
