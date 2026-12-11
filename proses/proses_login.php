@@ -1,6 +1,6 @@
 <?php
-session_start();
-include __DIR__ . "/../koneksi.php";
+require_once __DIR__ . "/cek_akses.php";
+include_once __DIR__ . "/../koneksi.php";
 
 $aksi = $_POST['aksi'] ?? '';
 
@@ -60,6 +60,7 @@ if ($aksi == 'verifikasi') {
     $_SESSION['nama_level'] = $data['nama_level'];
     unset($_SESSION['pending']);
 
-    header("Location: index.php?page=dashboard");
+    $dashboardPage = get_dashboard_page($_SESSION['level']);
+    header("Location: index.php?page=" . $dashboardPage);
     exit;
 }

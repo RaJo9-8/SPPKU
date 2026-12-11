@@ -1,51 +1,20 @@
-<!doctype html>
-<html lang="id">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SPPKU</title>
-  <link rel="stylesheet" href="../../assets/style.css">
-  <script src="../../assets/script.js" defer></script>
-</head>
+<?php
+require_once __DIR__ . '/../../proses/cek_akses.php';
+require_role([3]);
 
-<body>
-  <div class="app-layout">
-    <aside class="sidebar" id="sidebar-menu">
-      <a class="brand" href="dashboard-ortu.php">
-        <span class="brand-mark">S</span>
-        <span class="brand-copy">
-          <strong>SPPKU</strong>
-          <small>Batam Center · NPSN 129268</small>
-        </span>
-      </a>
+$pageTitle = 'Dashboard Orang Tua';
+require __DIR__ . '/../../layouts/header.php';
+?>
 
-      <nav class="sidebar-nav">
-        <a class="nav-link" href="dashboard-ortu.php">Dashboard</a>
-        <a class="nav-link" href="riwayat-pembayaran.php">Riwayat Pembayaran</a>
-        <a class="nav-link" href="upload-bukti-pembayaran.php">Upload Bukti Pembayaran</a>
-      </nav>
-    </aside>
+<div class="app-layout">
+    <?php require __DIR__ . '/../../layouts/sidebar.php'; ?>
 
     <div class="workspace">
-      <header class="profile-bar">
-        <button class="profile-name" id="hambtn" type="button">≡</button>
+        <?php require __DIR__ . '/../../layouts/navbar.php'; ?>
 
-        <div class="profile-actions">
-          <span class="profile-name">
-            <span class="profile-dot"></span>
-            Orang Tua
-          </span>
-
-          <a class="logout-link" href="../login.php">
-            <span>↪</span> Keluar
-          </a>
-        </div>
-      </header>
-
-      <main class="page-content" id="main-content">
-
-      </main>
+        <main class="page-content" id="main-content">
+            <h1>Dashboard Orang Tua</h1>
+        </main>
     </div>
-  </div>
-</body>
-</html>
+</div>
+<?php require __DIR__ . '/../../layouts/footer.php'; ?>

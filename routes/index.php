@@ -1,63 +1,54 @@
 <?php
 
-include __DIR__ . "/../koneksi.php";
+require_once __DIR__ . "/../proses/cek_akses.php";
+include_once __DIR__ . "/../koneksi.php";
 
 if (isset($_GET['page'])) {
-
     $page = $_GET['page'];
 
-    switch ($page) :
-        default :
-         echo "tidak ada yang diakses";
-        break;
+    $publicPages = [
+        'login' => __DIR__ . "/../halaman/login.php",
+        'otp'   => __DIR__ . "/../halaman/otp.php",
+    ];
 
-        case 'login' :
-            include __DIR__ . "/../halaman/login.php";
-        break;
+    $protectedPages = [
+        // ID LEVEL SATU UNTUK ADMIN
+        'dashboard'               => ['file' => __DIR__ . "/../halaman/admin/dashboard.php", 'roles' => [1]],
+        'siswa'                   => ['file' => __DIR__ . "/../halaman/admin/data-siswa.php", 'roles' => [1]],
+        'tagihan'                 => ['file' => __DIR__ . "/../halaman/admin/data-spp-siswa.php", 'roles' => [1]],
+        'orang_tua'               => ['file' => __DIR__ . "/../halaman/admin/data-orang-tua.php", 'roles' => [1]],
+        'tarif'                   => ['file' => __DIR__ . "/../halaman/admin/tarif-spp.php", 'roles' => [1]],
 
-        case 'otp' :
-            include __DIR__ . "/../halaman/otp.php";
-        break;
-        
-        case 'dashboard' :
-            include __DIR__ . "/../halaman/admin/dashboard.php";
-        break;
+        // ID LEVEL DUA UNTUK BENDARA
+        'dashboard_bendahara'     => ['file' => __DIR__ . "/../halaman/bendahara/dashboard-bendahara.php", 'roles' => [2]],
+        'laporan_pembayaran'      => ['file' => __DIR__ . "/../halaman/bendahara/laporan-pembayaran.php", 'roles' => [2]],
 
-        case 'siswa' :
-            include __DIR__ . "/../halaman/admin/data-siswa.php";
-        break;
+        // ID LEVEL TIGA UNTUK ORANG TUA
+        'dashboard_ortu'          => ['file' => __DIR__ . "/../halaman/orang tua/dashboard-ortu.php", 'roles' => [3]],
+        'riwayat_pembayaran'      => ['file' => __DIR__ . "/../halaman/orang tua/riwayat-pembayaran.php", 'roles' => [3]],
+        'upload_bukti_pembayaran' => ['file' => __DIR__ . "/../halaman/orang tua/upload-bukti-pembayaran.php", 'roles' => [3]],
+    ];
 
-        case 'tagihan' :
-            include __DIR__ . "/../halaman/admin/data-spp-siswa.php";
-        break;
-        
-        case 'orang_tua' :
-            include __DIR__ . "/../halaman/admin/data-orang-tua.php";
-        break;
+    if (isset($publicPages[$page])) {
+        include $publicPages[$page];
+    } elseif (isset($protectedPages[$page])) {
+        require_role($protectedPages[$page]['roles']);
+        include $protectedPages[$page]['file'];
+    } else {
+        http_response_code(404);
+        echo "tidak ada yang diakses";
+    }
+} elseif (isset($_GET['proses'])) {
 
-        case 'tarif' :
-            include __DIR__ . "/../halaman/admin/tarif-spp.php";
-        break;
+    $proses = $_GET['proses'];
 
-
-    endswitch;
-}
-
-if (isset($_GET['proses'])) {
-
-    $page = $_GET['proses'];
-
-    switch ($page) :
+    switch ($proses) :
         default :
          echo "tidak ada yang diakses";
         break;
 
         case 'login' :
             include __DIR__ . "/../proses/proses_login.php";
-        break;
-
-        case 'otp' :
-            include "otp/proses_login.php";
         break;
 
         case 'verifikasi' :
@@ -69,4 +60,10 @@ if (isset($_GET['proses'])) {
         break;
 
     endswitch;
+} else {
+    $targetPage = isset($_SESSION['id_user'], $_SESSION['level'])
+        ? get_dashboard_page((int) $_SESSION['level'])
+        : 'login';
+    header("Location: index.php?page=" . $targetPage);
+    exit;
 }

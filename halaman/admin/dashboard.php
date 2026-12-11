@@ -1,7 +1,8 @@
-
 <?php
-session_start();
+require_once __DIR__ . '/../../proses/cek_akses.php';
+require_role([1]);
 
+$pageTitle = 'Dashboard Admin';
 require __DIR__ . '/../../layouts/header.php';
 ?>
 
@@ -11,7 +12,7 @@ require __DIR__ . '/../../layouts/header.php';
     <div class="workspace">
         <?php require __DIR__ . '/../../layouts/navbar.php'; ?>
 
-        <main class="page-content" id="main-content" aria-label="Konten Dashboard">
+        <main class="page-content" id="main-content">
             <h1>Dashboard Admin</h1>
             <p>Selamat datang di aplikasi SPPKU.</p>
 

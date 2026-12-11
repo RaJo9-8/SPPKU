@@ -8,7 +8,6 @@ if (!(menuButton instanceof HTMLButtonElement) || !(sidebar instanceof HTMLEleme
 function setMenuOpen(isOpen) {
   sidebar.classList.toggle("is-open", isOpen);
   menuButton.textContent = isOpen ? "×" : "≡";
-  menuButton.setAttribute("aria-expanded", String(isOpen));
 }
 
 menuButton.addEventListener("click", () => {
