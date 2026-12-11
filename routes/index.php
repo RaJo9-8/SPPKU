@@ -23,9 +23,22 @@ if (isset($_GET['page'])) {
             include __DIR__ . "/../halaman/admin/dashboard.php";
         break;
 
+        case 'siswa' :
+            include __DIR__ . "/../halaman/admin/data-siswa.php";
+        break;
+
+        case 'tagihan' :
+            include __DIR__ . "/../halaman/admin/data-spp-siswa.php";
+        break;
+        
         case 'orang_tua' :
             include __DIR__ . "/../halaman/admin/data-orang-tua.php";
         break;
+
+        case 'tarif' :
+            include __DIR__ . "/../halaman/admin/tarif-spp.php";
+        break;
+
 
     endswitch;
 }
@@ -40,7 +53,7 @@ if (isset($_GET['proses'])) {
         break;
 
         case 'login' :
-            include __DIR__ . "/../proses/prose_login.php";
+            include __DIR__ . "/../proses/proses_login.php";
         break;
 
         case 'otp' :
@@ -48,7 +61,11 @@ if (isset($_GET['proses'])) {
         break;
 
         case 'verifikasi' :
-            include __DIR__ . "/../proses/prose_login.php";
+            include __DIR__ . "/../proses/proses_login.php";
+        break;
+
+        case 'logout' :
+            include __DIR__ . "/../proses/proses_logout.php";
         break;
 
     endswitch;

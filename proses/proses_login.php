@@ -33,7 +33,7 @@ if ($aksi == 'login') {
 if ($aksi == 'verifikasi') {
 
     $query = mysqli_execute_query($koneksi_database,
-        "SELECT u.id_user, u.nama, l.nama_level, o.id_otp, o.kode_otp
+        "SELECT u.id_user, u.id_level, u.nama, l.nama_level, o.id_otp, o.kode_otp
          FROM t_user u
          JOIN t_level l ON l.id_level = u.id_level
          JOIN t_otp o ON o.id_user = u.id_user
@@ -55,6 +55,7 @@ if ($aksi == 'verifikasi') {
 
     session_regenerate_id(true);
     $_SESSION['id_user']    = $data['id_user'];
+    $_SESSION['level']      = (int) $data['id_level'];
     $_SESSION['nama']       = $data['nama'];
     $_SESSION['nama_level'] = $data['nama_level'];
     unset($_SESSION['pending']);

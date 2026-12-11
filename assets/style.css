@@ -52,6 +52,7 @@ h1 {
 }
 
 .display-5 {
+  font-size: 1.5rem;
   font-weight: 450;
 }
 
@@ -314,6 +315,15 @@ h1 {
 .logout-link {
   color: #ff746f;
   text-decoration: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.logout-form {
+  margin: 0;
 }
 
 .logout-link:hover,
@@ -325,6 +335,35 @@ h1 {
 .page-content {
   min-height: calc(100vh - var(--profile-bar-height));
   padding: 24px;
+}
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+}
+
+.dashboard-card {
+  padding: 20px;
+  border: 1px solid #d6e5eb;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(8, 61, 90, 0.08);
+}
+
+.dashboard-card h2 {
+  margin: 0 0 12px;
+  color: var(--color-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dashboard-card p {
+  margin: 0;
+  padding: 0;
+  color: var(--color-navy-dark);
+  font-size: 28px;
+  font-weight: 700;
 }
 
 /* ==================== 5. RESPONSIVE ==================== */
