@@ -47,6 +47,16 @@ h1 {
   padding-bottom: 2rem;
 }
 
+.page-content > h1 {
+  margin: 0 0 0.5rem;
+  padding-bottom: 0;
+}
+
+.page-content > p {
+  margin: 0 0 1.25rem;
+  padding: 0;
+}
+
 .display-2 {
   padding-top: 2rem;
 }

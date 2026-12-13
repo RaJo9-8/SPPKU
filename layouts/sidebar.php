@@ -2,6 +2,7 @@
 $level = isset($_SESSION['level']) ? (int) $_SESSION['level'] : 0;
 $currentPage = $_GET['page'] ?? '';
 $dashboardPage = get_dashboard_page($level);
+
 $menusByLevel = [
     1 => [
         'dashboard' => 'Dashboard',
