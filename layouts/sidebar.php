@@ -11,6 +11,7 @@
    <?php if (isset($_SESSION['level']) && (int) $_SESSION['level'] === 1): ?>
   <nav class="sidebar-nav">
     <a class="nav-link" href="<?= htmlspecialchars($appBaseUrl) ?>/routes/index.php?page=dashboard">Dashboard</a>
+    <a class="nav-link" href="<?= htmlspecialchars($appBaseUrl) ?>/routes/index.php?page=user">Data User</a>
     <a class="nav-link" href="<?= htmlspecialchars($appBaseUrl) ?>/routes/index.php?page=orang_tua">Data Orang Tua</a>
     <a class="nav-link" href="<?= htmlspecialchars($appBaseUrl) ?>/routes/index.php?page=siswa">Data Siswa</a>
     <a class="nav-link" href="<?= htmlspecialchars($appBaseUrl) ?>/routes/index.php?page=tagihan">Data Tagihan</a>

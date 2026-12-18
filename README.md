@@ -169,3 +169,33 @@ CREATE TABLE t_notifikasi (
     FOREIGN KEY (id_laporan) REFERENCES t_laporan_pembayaran (id_laporan)
     ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
+
+## Pembuatan tagihan bulanan
+
+`proses/generate_tagihan_bulanan.php` membuat tagihan untuk semua siswa pada
+bulan berjalan. Skrip mencocokkan `t_siswa.tingkatan` dengan tarif pada
+`t_tarif_spp` untuk tahun ajaran Juli-Juni, menetapkan jatuh tempo tanggal 10,
+dan menyimpan nominal tarif ke tagihan. Jika ada tingkatan tanpa tarif untuk
+tahun ajaran tersebut, proses dibatalkan dan menampilkan tingkatan yang perlu
+dilengkapi.
+
+Skrip aman dijalankan berulang kali: indeks unik `uq_tagihan_periode` mencegah
+tagihan ganda untuk siswa dan bulan yang sama. Siswa yang baru ditambahkan
+melalui halaman Data Siswa langsung dibuatkan tagihan bulan berjalan dalam
+transaksi yang sama. Jika tarifnya belum tersedia, penambahan siswa juga
+dibatalkan agar tidak ada data setengah jadi.
+
+Untuk menjalankannya otomatis di Windows:
+
+1. Buka **Task Scheduler** dan pilih **Create Basic Task**.
+2. Atur trigger **Monthly**, hari ke-1, pada waktu setelah database MySQL XAMPP
+   berjalan.
+3. Pilih **Start a program**. Program: `C:\xampp\php\php.exe`.
+4. Arguments: `C:\xampp\htdocs\SPPKU\proses\generate_tagihan_bulanan.php`.
+   Sesuaikan lokasi jika folder XAMPP/proyek berbeda.
+5. Di pengaturan task, aktifkan **Run task as soon as possible after a
+   scheduled start is missed**.
+
+Skrip hanya membuat tagihan bulan berjalan; ia tidak membuat tagihan susulan
+untuk bulan-bulan yang terlewat. Pastikan tarif untuk tahun ajaran aktif sudah
+tersedia untuk setiap tingkatan siswa sebelum task dijalankan.
