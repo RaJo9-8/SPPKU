@@ -8,7 +8,7 @@ $appBaseUrl = substr($projectRoot, strlen($documentRoot));
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dashboard Admin</title>
+  <title><?= htmlspecialchars($pageTitle ?? 'SPPKU', ENT_QUOTES, 'UTF-8') ?></title>
   <link rel="stylesheet" href="<?= htmlspecialchars($appBaseUrl, ENT_QUOTES, 'UTF-8') ?>/assets/style.css">
   <script src="<?= htmlspecialchars($appBaseUrl, ENT_QUOTES, 'UTF-8') ?>/assets/script.js" defer></script>
 </head>

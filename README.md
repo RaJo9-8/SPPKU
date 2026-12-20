@@ -170,6 +170,24 @@ CREATE TABLE t_notifikasi (
     ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
+## Laporan pembayaran Orang Tua
+
+Untuk database `sppku` yang sudah ada tetapi belum memiliki tabel laporan
+pembayaran, jalankan `database/migrations/20261220_create_t_laporan_pembayaran.sql`
+melalui menu **Import** di phpMyAdmin setelah memilih database `sppku`.
+Migrasi memakai `CREATE TABLE IF NOT EXISTS`, sehingga aman dijalankan ulang.
+Tabel ini menyimpan laporan dan status verifikasinya; halaman Orang Tua hanya
+boleh mengirim bukti untuk tagihan miliknya yang berstatus **Belum dibayar**.
+
+Bukti pembayaran menerima JPG, PNG, atau PDF dengan ukuran maksimal 5 MB.
+File disimpan di `uploads/bukti-pembayaran` dengan nama acak dan dapat dilihat
+pemilik laporan melalui halaman Riwayat Pembayaran.
+
+Bendahara memproses laporan melalui menu **Laporan Pembayaran**. Persetujuan
+menandai laporan **Disetujui** dan tagihan **Lunas**. Penolakan harus disertai
+catatan, menandai laporan **Ditolak**, dan mengembalikan tagihan menjadi
+**Belum dibayar** agar orang tua dapat mengirim ulang bukti.
+
 ## Pembuatan tagihan bulanan
 
 `proses/generate_tagihan_bulanan.php` membuat tagihan untuk semua siswa pada
